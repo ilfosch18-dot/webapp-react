@@ -3,6 +3,7 @@ import AppLayout from "./layout/AppLayout"
 import HomePage from './pages/HomePage';
 import ArmorPage from './pages/ArmorPage';
 import ComparePage from './pages/ComparePage';
+import NotFound from "./pages/NotFound";
 
 function App() {
   return (
@@ -12,6 +13,7 @@ function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/armor" element={<ArmorPage />} />
         <Route path="/compare" element={<ComparePage />} />
+        <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
     </BrowserRouter>
