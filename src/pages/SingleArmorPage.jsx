@@ -1,18 +1,28 @@
 import { useParams } from "react-router"
 import { useState, useEffect } from "react"
 import { backendAPI } from "../libs/var";
+import Alert from "../components/ui/Alert";
 
 
 export default function SingleArmorPage() {
     const { id } = useParams()
     const [armor, setArmor] = useState(null);
+    const [error, setError] = useState('')
 
     useEffect(() => {
         async function fetchArmor() {
-            const response = await fetch(`${backendAPI}armors/${id}`);
+            try {
+                const response = await fetch(`${backendAPI}armors/${id}`);
+                if (!response.ok) {
+                    throw new Error('Errore nel fetching dei dati, riprova più tardi');
+                }
             const data = await response.json();
             console.log(data)
             setArmor(data);
+            } catch (e){
+                console.log(e.message);
+                setError(e.message);
+        }
         }
         fetchArmor();
     }, [id])
@@ -20,6 +30,8 @@ export default function SingleArmorPage() {
 
     return (
         <section className="container">
+            {error !== '' && (<Alert type="danger">
+                {error}</Alert>)}
             {armor !== null && (
                 <div className="row g-4">
 
