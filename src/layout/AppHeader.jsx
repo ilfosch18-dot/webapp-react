@@ -20,7 +20,7 @@ export default function AppHeader() {
     <header className="bg-warning px-4 py-3 mb-4 d-flex justify-content-between align-items-center">
       {/* Logo */}
       <Link to="/">
-        <img src="./src/assets/ironmanmask.png" alt="Iron Man Logo" />
+        <img src="../src/assets/ironmanmask.png" alt="Iron Man Logo" />
       </Link>
 
       {/* Navigation */}

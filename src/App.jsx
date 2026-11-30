@@ -4,6 +4,7 @@ import HomePage from './pages/HomePage';
 import ArmorPage from './pages/ArmorPage';
 import ComparePage from './pages/ComparePage';
 import NotFound from "./pages/NotFound";
+import SingleArmorPage from "./pages/SingleArmorPage";
 
 function App() {
   return (
@@ -12,6 +13,7 @@ function App() {
         <Route element={<AppLayout />}>
         <Route path="/" element={<HomePage />} />
         <Route path="/armor" element={<ArmorPage />} />
+        <Route path="/armor/:id" element={<SingleArmorPage />} />
         <Route path="/compare" element={<ComparePage />} />
         <Route path="*" element={<NotFound />} />
         </Route>

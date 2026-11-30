@@ -1,19 +1,24 @@
 import { useState, useEffect } from "react"
 import { Link } from "react-router";
 import { backendAPI } from "../libs/var";
+import Loader from "../components/ui/Loader";
 
 export default function ArmorPage() {
   const [armor, setArmor] = useState([]);
+  const [loading, setloading] = useState([false])
 
 
   // fetch armor
   useEffect(() => {
     async function fetchArmor() {
+      setloading(true)
+      // Creo una simulazione di ritardo
+      await new Promise(res => setTimeout(res,2000))
       const response = await fetch(`${backendAPI}armors`)
-
       const data = await response.json();
       console.log(data)
       setArmor(data);
+      setloading(false)
     }
   
     fetchArmor();
@@ -22,6 +27,7 @@ export default function ArmorPage() {
           <section className="container">
           <h1>Armor</h1>
       <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quidem tempora, omnis accusantium odio eius iure autem doloremque ratione quam nam. Adipisci, minima. Repellendus inventore reprehenderit atque id, consequuntur illum architecto?</p>
+      {loading && <Loader />}
       <div className="row row-cols-2 g-4 mb-5">
         {armor.map(armor => (
       <div className="col" key={armor.id}>
@@ -30,7 +36,7 @@ export default function ArmorPage() {
                 <h3 className="h5">{armor.name}</h3>
               </div>
               <div className="card-footer">
-                <Link to="">Dettaglio</Link>
+                <Link to={`/armor/${armor.id}`}>Dettaglio</Link>
               </div>
         </div>
         </div>
