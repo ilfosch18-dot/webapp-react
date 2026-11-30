@@ -1,4 +1,4 @@
-import { useParams } from "react-router"
+import { useNavigate, useParams } from "react-router"
 import { useState, useEffect } from "react"
 import { backendAPI } from "../libs/var";
 import Alert from "../components/ui/Alert";
@@ -8,13 +8,18 @@ export default function SingleArmorPage() {
     const { id } = useParams()
     const [armor, setArmor] = useState(null);
     const [error, setError] = useState('')
+    const navigate = useNavigate();
 
     useEffect(() => {
         async function fetchArmor() {
             try {
                 const response = await fetch(`${backendAPI}armors/${id}`);
                 if (!response.ok) {
+                    if (response.status === 404 || response.status === 400) {
+                        navigate('/notfound')
+                    } else {
                     throw new Error('Errore nel fetching dei dati, riprova più tardi');
+                    }
                 }
             const data = await response.json();
             console.log(data)
