@@ -1,12 +1,12 @@
 import { useState, useEffect } from "react";
 import { backendAPI } from "../libs/var";
+import StarRating from "../components/ui/StarRating";
 
 export default function NewArmor() {
   const [fields, setFields] = useState({
     name: "",
     model: "",
     description: "",
-    author: "",
     image: "",
     strength: "",
     speed: "",
@@ -56,10 +56,15 @@ export default function NewArmor() {
     fetchMovies();
   }, []);
 
+  function handlerSubmit(e) {
+    e.preventDefault();
+    console.log(fields);
+  }
+
   return (
     <section className="container">
       <h1>Inserisci una nuova armatura</h1>
-      <form id="formCreateArmor">
+      <form id="formCreateArmor" onSubmit={handlerSubmit}>
         <div className="mt-3 row g-3">
           {/** name */}
           <div className="col-md-6">
@@ -75,65 +80,6 @@ export default function NewArmor() {
                 setFields((actual) => ({ ...actual, name: e.target.value }))
               }
             ></input>
-          </div>
-
-          {/** model */}
-          <div className="col-md-6">
-            <label htmlFor="model" className="form-label">
-              Modello
-            </label>
-            <input
-              id="model"
-              type="text"
-              className="form-control"
-              value={fields.model}
-              onChange={(e) =>
-                setFields((actual) => ({ ...actual, model: e.target.value }))
-              }
-            ></input>
-          </div>
-
-          {/** description */}
-          <div className="col-md-6">
-            <label htmlFor="description" className="form-label">
-              Descrizione
-            </label>
-            <textarea
-              id="description"
-              type="text-area"
-              className="form-control"
-              value={fields.description}
-              onChange={(e) =>
-                setFields((actual) => ({
-                  ...actual,
-                  description: e.target.value,
-                }))
-              }
-            ></textarea>
-          </div>
-
-          {/** technology */}
-          <div className="col-md-6">
-            <label htmlFor="technology" className="form-label">
-              Tecnologia
-            </label>
-            <select
-              id="technology"
-              className="form-select"
-              value={fields.technologyId}
-              onChange={(e) =>
-                setFields((actual) => ({
-                  ...actual,
-                  technologyId: Number(e.target.value),
-                }))
-              }
-            >
-              {technologies.map((tech) => (
-                <option key={tech.id} value={tech.id}>
-                  {tech.name}
-                </option>
-              ))}
-            </select>
           </div>
 
           {/** movie */}
@@ -160,6 +106,62 @@ export default function NewArmor() {
             </select>
           </div>
 
+          {/** model */}
+          <div className="col-md-6">
+            <label htmlFor="model" className="form-label">
+              Modello
+            </label>
+            <input
+              id="model"
+              type="text"
+              className="form-control"
+              value={fields.model}
+              onChange={(e) =>
+                setFields((actual) => ({ ...actual, model: e.target.value }))
+              }
+            ></input>
+          </div>
+
+          {/** technology */}
+          <div className="col-md-6">
+            <label htmlFor="technology" className="form-label">
+              Tecnologia
+            </label>
+            <select
+              id="technology"
+              className="form-select"
+              value={fields.technologyId}
+              onChange={(e) =>
+                setFields((actual) => ({
+                  ...actual,
+                  technologyId: Number(e.target.value),
+                }))
+              }
+            >
+              {technologies.map((tech) => (
+                <option key={tech.id} value={tech.id}>
+                  {tech.name}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {/** image */}
+          <div className="col-md-6">
+            <label htmlFor="image" className="form-label">
+              Immagine
+            </label>
+            <input
+              id="image"
+              type="text"
+              className="form-control"
+              value={fields.image}
+              onChange={(e) =>
+                setFields((actual) => ({ ...actual, image: e.target.value }))
+              }
+            ></input>
+          </div>
+
           {/** category */}
           <div className="col-md-6">
             <label htmlFor="category" className="form-label">
@@ -184,108 +186,85 @@ export default function NewArmor() {
             </select>
           </div>
 
-          {/** author */}
-          <div className="col-md-6">
-            <label htmlFor="author" className="form-label">
-              Creatore
+          {/** description */}
+          <div className="col-md-12">
+            <label htmlFor="description" className="form-label">
+              Descrizione
             </label>
-            <input
-              id="author"
-              type="text"
+            <textarea
+              id="description"
               className="form-control"
-              value={fields.author}
+              value={fields.description}
               onChange={(e) =>
-                setFields((actual) => ({ ...actual, author: e.target.value }))
+                setFields((actual) => ({
+                  ...actual,
+                  description: e.target.value,
+                }))
               }
-            ></input>
-          </div>
-
-          {/** image */}
-          <div className="col-md-6">
-            <label htmlFor="image" className="form-label">
-              Immagine
-            </label>
-            <input
-              id="image"
-              type="text"
-              className="form-control"
-              value={fields.image}
-              onChange={(e) =>
-                setFields((actual) => ({ ...actual, image: e.target.value }))
-              }
-            ></input>
+            ></textarea>
           </div>
 
           {/** strength */}
-          <div className="col-md-6">
-            <label htmlFor="strength" className="form-label">
-              Forza
-            </label>
-            <input
-              id="strength"
-              type="text"
-              className="form-control"
+          <div className="col-md-3">
+            <label className="form-label">Forza</label>
+            <StarRating
               value={fields.strength}
-              onChange={(e) =>
-                setFields((actual) => ({ ...actual, strength: e.target.value }))
+              onChange={(value) =>
+                setFields((actual) => ({
+                  ...actual,
+                  strength: value,
+                }))
               }
-            ></input>
+            />
           </div>
 
           {/** speed */}
-          <div className="col-md-6">
-            <label htmlFor="speed" className="form-label">
-              Velocità
-            </label>
-            <input
-              id="speed"
-              type="text"
-              className="form-control"
+          <div className="col-md-3">
+            <label className="form-label">Velocità</label>
+            <StarRating
               value={fields.speed}
-              onChange={(e) =>
-                setFields((actual) => ({ ...actual, speed: e.target.value }))
+              onChange={(value) =>
+                setFields((actual) => ({
+                  ...actual,
+                  speed: value,
+                }))
               }
-            ></input>
+            />
           </div>
 
           {/** durability */}
-          <div className="col-md-6">
-            <label htmlFor="durability" className="form-label">
-              Energia
-            </label>
-            <input
-              id="durability"
-              type="text"
-              className="form-control"
+          <div className="col-md-3">
+            <label className="form-label">Energia</label>
+            <StarRating
               value={fields.durability}
-              onChange={(e) =>
+              onChange={(value) =>
                 setFields((actual) => ({
                   ...actual,
-                  durability: e.target.value,
+                  durability: value,
                 }))
               }
-            ></input>
+            />
           </div>
 
           {/** firepower */}
-          <div className="col-md-6">
-            <label htmlFor="firepower" className="form-label">
-              Potenza di fuoco
-            </label>
-            <input
-              id="firepower"
-              type="text"
-              className="form-control"
+          <div className="col-md-3">
+            <label className="form-label">Potenza di fuoco</label>
+            <StarRating
               value={fields.firepower}
-              onChange={(e) =>
+              onChange={(value) =>
                 setFields((actual) => ({
                   ...actual,
-                  firepower: e.target.value,
+                  firepower: value,
                 }))
               }
-            ></input>
+            />
           </div>
         </div>
+
+        {/** submit */}
+        <button type="submit" className="mt-3 btn btn-danger">
+          Crea armatura
+        </button>
       </form>
     </section>
   );
