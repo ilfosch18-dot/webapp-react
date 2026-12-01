@@ -17,6 +17,7 @@ export default function SingleArmorPage() {
                 if (!response.ok) {
                     if (response.status === 404 || response.status === 400) {
                         navigate('/notfound')
+                        return;
                     } else {
                     throw new Error('Errore nel fetching dei dati, riprova più tardi');
                     }
@@ -30,7 +31,7 @@ export default function SingleArmorPage() {
         }
         }
         fetchArmor();
-    }, [id])
+    }, [id, navigate])
     
 
     return (

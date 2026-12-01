@@ -13,6 +13,10 @@ const navigation = [
     label: "Compare",
     path: "/compare",
   },
+  {
+    label: "New Armor",
+    path: "/newarmor",
+  },
 ];
 
 export default function AppHeader() {
