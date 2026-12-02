@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { backendAPI } from "../libs/var";
 import Alert from "../components/ui/Alert";
 import DeleteArmor from "../components/features/DeleteArmor";
+import { Link } from "react-router";
 
 export default function SingleArmorPage() {
   const { id } = useParams();
@@ -47,6 +48,12 @@ export default function SingleArmorPage() {
                 <button type="submit" className="btn btn-danger btn-sm">
                   JARVIS, Protocollo Tabula Rasa
                 </button>
+                <Link
+                  to="/updatearmor/:id"
+                  className="m-3 btn btn-warning btn-sm"
+                >
+                  JARVIS, prepara gli attrezzi
+                </Link>
               </form>
             </div>
 
