@@ -1,3 +1,18 @@
-body{
+body {
     font-family: "Lato", sans-serif;
+    background-color: #0A0D14;
+}
+
+.header{
+    border-bottom: 2px solid rgba(0, 229, 255, 0.4);
+}
+
+.footer{
+        border-top: 2px solid rgba(0, 229, 255, 0.4);
+
+}
+.header,
+.footer {
+    font-family: "Pixelify Sans", sans-serif;
+    font-weight: 700;
 }

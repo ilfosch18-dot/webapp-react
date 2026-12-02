@@ -1,0 +1,200 @@
+/* PANNELLO SINISTRO */
+
+.hero-panel {
+    background: #101a27;
+    border: 3px solid #465366;
+    padding: 48px;
+    min-height: 720px;
+}
+
+.terminal-label {
+    display: inline-block;
+    color: #00d9eb;
+    font-size: 12px;
+    letter-spacing: 4px;
+    font-weight: bold;
+    background: rgba(0, 229, 255, 0.2);
+    padding: 5px;
+    border: 2px solid rgba(0, 229, 255);
+    font-family: "Pixelify Sans", sans-serif;
+}
+
+.hero-title {
+    color: #00d9eb;
+    font-size: clamp(40px, 5vw, 64px);
+    font-weight: 700;
+    letter-spacing: 6px;
+    font-family: "Pixelify Sans", sans-serif;
+}
+
+.hero-subtitle {
+    color: #ffc400;
+    font-size: 25px;
+    letter-spacing: 4px;
+    font-weight: 700;   
+    font-family: "Pixelify Sans", sans-serif;
+}
+
+.hero-description {
+    color: #a4afc0;
+    font-size: 18px;
+    line-height: 1.8;
+    max-width: 800px;
+}
+
+/* PULSANTI */
+
+.hero-actions {
+    border-top: 2px solid #344153;
+}
+
+.btn-cyan,
+.btn-outline-cyan,
+.btn-red {
+    border-radius: 0;
+    padding: 16px 25px;
+    font-family: "Pixelify Sans", sans-serif;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-decoration: none;
+}
+
+.btn-cyan {
+    background: #00d9eb;
+    color: #101a27;
+}
+
+.btn-outline-cyan {
+    border: 2px solid #465366;
+    color: #00d9eb;
+}
+
+.btn-red {
+    background: #d00016;
+    color: white;
+}
+
+.btn-cyan:hover,
+.btn-red:hover {
+    color: white;
+    filter: brightness(1.15);
+}
+
+/* PANNELLO DESTRO */
+
+.featured-panel {
+    background: #1d2b40;
+    border: 3px solid #00d9eb;
+}
+
+.featured-header {
+    padding: 16px 24px;
+    border-bottom: 3px solid #00d9eb;
+}
+
+.featured-title {
+    font-size: 25px;
+    letter-spacing: 4px;
+    color: white;
+    margin-top: 15px;
+    font-family: "Pixelify Sans", sans-serif;
+}
+
+.technology-label {
+    border: 2px solid #ffc400;
+    color: #ffc400;
+    padding: 10px 15px;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+/* AREA IMMAGINE */
+
+.armor-display {
+    background-color: #080d15;
+    background-image:
+        linear-gradient(#1b2635 1px, transparent 1px),
+        linear-gradient(90deg, #1b2635 1px, transparent 1px);
+    background-size: 28px 28px;
+
+    border: 3px solid #465366;
+    margin: 24px;
+    padding: 16px;
+}
+
+.bit-label {
+    color: #a4afc0;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.armor-image {
+    height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.armor-image img {
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+/* STATISTICHE */
+
+.featured-stats {
+    padding: 0 24px;
+    margin: 0;
+}
+
+.stat-box {
+    background: #101a27;
+    border: 2px solid #344153;
+    padding: 16px;
+    height: 100%;
+}
+
+.stat-box span {
+    color: #a4afc0;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.stat-box h3 {
+    color: #00d9eb;
+    margin: 5px 0 0;
+    font-size: 24px;
+}
+
+.stat-box p {
+    margin: 5px 0 0;
+    color: white;
+    font-family: "Pixelify Sans", sans-serif;
+}
+
+/* FOOTER */
+
+.featured-footer {
+    border-top: 3px solid #465366;
+    margin-top: 24px;
+    padding: 16px 24px;
+}
+
+.rating {
+    color: #ffc400;
+    font-size: 20px;
+}
+
+.rating small {
+    font-size: 13px;
+}
+
+.open-dossier {
+    color: #00d9eb;
+    font-family: "Pixelify Sans", sans-serif;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-decoration: none;
+}
