@@ -45,7 +45,7 @@ export default function SingleArmorPage() {
               <div className="badge text-bg-warning">{armor.category.name}</div>
               <form onSubmit={(e) => DeleteArmor(e, armor.id, navigate)}>
                 <button type="submit" className="btn btn-danger btn-sm">
-                  CANCELLA
+                  JARVIS, Protocollo Tabula Rasa
                 </button>
               </form>
             </div>

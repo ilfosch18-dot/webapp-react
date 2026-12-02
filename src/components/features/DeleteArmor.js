@@ -1,3 +1,4 @@
+import { toast } from "react-toastify";
 import { backendAPI } from "../../libs/var";
 
 async function DeleteArmor(e, id, navigate) {
@@ -11,6 +12,7 @@ async function DeleteArmor(e, id, navigate) {
   });
   if (response.ok) {
     navigate("/armor");
+    toast.success("Armatura distrutta");
   }
 }
 
