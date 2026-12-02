@@ -49,7 +49,7 @@ export default function SingleArmorPage() {
                   JARVIS, Protocollo Tabula Rasa
                 </button>
                 <Link
-                  to="/updatearmor/:id"
+                  to={`/updatearmor/${armor.id}`}
                   className="m-3 btn btn-warning btn-sm"
                 >
                   JARVIS, prepara gli attrezzi

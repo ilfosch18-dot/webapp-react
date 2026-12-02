@@ -3,8 +3,9 @@ import { useNavigate } from "react-router";
 import { backendAPI } from "../../libs/var";
 import StarRating from "../ui/StarRating";
 
-export default function ArmorForm() {
+export default function ArmorForm({ updateId }) {
   const navigate = useNavigate();
+
   const [fields, setFields] = useState({
     name: "",
     model: "",
@@ -19,64 +20,117 @@ export default function ArmorForm() {
     categoryId: 0,
   });
 
-  // Creo uno useState per memorizzare le categorie recuperate dal backend
   const [categories, setCategories] = useState([]);
-  // Creo uno useEffect per recuperare le categorie dal backend al caricamento del componente
+  const [technologies, setTechnologies] = useState([]);
+  const [movies, setMovies] = useState([]);
+
+  // Recupero categorie
   useEffect(() => {
     async function fetchCategories() {
       const response = await fetch(`${backendAPI}categories`);
       const data = await response.json();
-      setCategories(data);
-      setFields((actual) => ({ ...actual, categoryId: data[0].id }));
-    }
-    fetchCategories();
-  }, []);
 
-  // Creo uno useState per memorizzare le tecnologie recuperate dal backend
-  const [technologies, setTechnologies] = useState([]);
-  // Creo uno useEffect per recuperare le tecnologie dal backend al caricamento del componente
+      setCategories(data);
+
+      if (!updateId && data.length > 0) {
+        setFields((actual) => ({
+          ...actual,
+          categoryId: data[0].id,
+        }));
+      }
+    }
+
+    fetchCategories();
+  }, [updateId]);
+
+  // Recupero tecnologie
   useEffect(() => {
     async function fetchTechnologies() {
       const response = await fetch(`${backendAPI}technologies`);
       const data = await response.json();
-      setTechnologies(data);
-      setFields((actual) => ({ ...actual, technologyId: data[0].id }));
-    }
-    fetchTechnologies();
-  }, []);
 
-  // Creo uno useState per memorizzare i film recuperate dal backend
-  const [movies, setMovies] = useState([]);
-  // Creo uno useEffect per recuperare i film dal backend al caricamento del componente
+      setTechnologies(data);
+
+      if (!updateId && data.length > 0) {
+        setFields((actual) => ({
+          ...actual,
+          technologyId: data[0].id,
+        }));
+      }
+    }
+
+    fetchTechnologies();
+  }, [updateId]);
+
+  // Recupero film
   useEffect(() => {
     async function fetchMovies() {
       const response = await fetch(`${backendAPI}movies`);
       const data = await response.json();
-      setMovies(data);
-      setFields((actual) => ({ ...actual, movieId: data[0].id }));
-    }
-    fetchMovies();
-  }, []);
 
+      setMovies(data);
+
+      if (!updateId && data.length > 0) {
+        setFields((actual) => ({
+          ...actual,
+          movieId: data[0].id,
+        }));
+      }
+    }
+
+    fetchMovies();
+  }, [updateId]);
+
+  // Recupero armatura da modificare
+  useEffect(() => {
+    if (!updateId) return;
+
+    async function fetchArmor() {
+      const response = await fetch(`${backendAPI}armors/${updateId}`);
+      const data = await response.json();
+      console.log(data);
+
+      setFields({
+        name: data.name,
+        model: data.model,
+        description: data.description,
+        image: data.image,
+        strength: data.strength,
+        speed: data.speed,
+        durability: data.durability,
+        firepower: data.firepower,
+        technologyId: data.technologyId,
+        movieId: data.movieId,
+        categoryId: data.categoryId,
+      });
+    }
+
+    fetchArmor();
+  }, [updateId]);
+
+  // Invio del form
   async function handlerSubmit(e) {
     e.preventDefault();
-    //console.log(fields);
 
-    const response = await fetch(`${backendAPI}armors`, {
-      method: "POST",
-      body: JSON.stringify(fields),
-      headers: {
-        "Content-Type": "application/json",
+    const response = await fetch(
+      updateId ? `${backendAPI}armors/${updateId}` : `${backendAPI}armors`,
+      {
+        method: updateId ? "PATCH" : "POST",
+        body: JSON.stringify(fields),
+        headers: {
+          "Content-Type": "application/json",
+        },
       },
-    });
+    );
 
     const data = await response.json();
-    navigate(`/armor/${data.id}`);
+
+    navigate(`/armor/${updateId || data.id}`);
   }
+
   return (
     <form id="formCreateArmor" onSubmit={handlerSubmit}>
       <div className="mt-3 row g-3">
-        {/** name */}
         <div className="col-md-6">
           <label htmlFor="name" className="form-label">
             Nome armatura
@@ -89,10 +143,9 @@ export default function ArmorForm() {
             onChange={(e) =>
               setFields((actual) => ({ ...actual, name: e.target.value }))
             }
-          ></input>
+          />
         </div>
 
-        {/** movie */}
         <div className="col-md-6">
           <label htmlFor="movie" className="form-label">
             In quale film è apparso?
@@ -116,7 +169,6 @@ export default function ArmorForm() {
           </select>
         </div>
 
-        {/** model */}
         <div className="col-md-6">
           <label htmlFor="model" className="form-label">
             Modello
@@ -129,10 +181,9 @@ export default function ArmorForm() {
             onChange={(e) =>
               setFields((actual) => ({ ...actual, model: e.target.value }))
             }
-          ></input>
+          />
         </div>
 
-        {/** technology */}
         <div className="col-md-6">
           <label htmlFor="technology" className="form-label">
             Tecnologia
@@ -156,7 +207,6 @@ export default function ArmorForm() {
           </select>
         </div>
 
-        {/** image */}
         <div className="col-md-6">
           <label htmlFor="image" className="form-label">
             Immagine
@@ -169,10 +219,9 @@ export default function ArmorForm() {
             onChange={(e) =>
               setFields((actual) => ({ ...actual, image: e.target.value }))
             }
-          ></input>
+          />
         </div>
 
-        {/** category */}
         <div className="col-md-6">
           <label htmlFor="category" className="form-label">
             Categoria
@@ -196,7 +245,6 @@ export default function ArmorForm() {
           </select>
         </div>
 
-        {/** description */}
         <div className="col-md-12">
           <label htmlFor="description" className="form-label">
             Descrizione
@@ -211,69 +259,52 @@ export default function ArmorForm() {
                 description: e.target.value,
               }))
             }
-          ></textarea>
+          />
         </div>
 
-        {/** strength */}
         <div className="col-md-3">
           <label className="form-label">Forza</label>
           <StarRating
             value={fields.strength}
             onChange={(value) =>
-              setFields((actual) => ({
-                ...actual,
-                strength: value,
-              }))
+              setFields((actual) => ({ ...actual, strength: value }))
             }
           />
         </div>
 
-        {/** speed */}
         <div className="col-md-3">
           <label className="form-label">Velocità</label>
           <StarRating
             value={fields.speed}
             onChange={(value) =>
-              setFields((actual) => ({
-                ...actual,
-                speed: value,
-              }))
+              setFields((actual) => ({ ...actual, speed: value }))
             }
           />
         </div>
 
-        {/** durability */}
         <div className="col-md-3">
           <label className="form-label">Energia</label>
           <StarRating
             value={fields.durability}
             onChange={(value) =>
-              setFields((actual) => ({
-                ...actual,
-                durability: value,
-              }))
+              setFields((actual) => ({ ...actual, durability: value }))
             }
           />
         </div>
 
-        {/** firepower */}
         <div className="col-md-3">
           <label className="form-label">Potenza di fuoco</label>
           <StarRating
             value={fields.firepower}
             onChange={(value) =>
-              setFields((actual) => ({
-                ...actual,
-                firepower: value,
-              }))
+              setFields((actual) => ({ ...actual, firepower: value }))
             }
           />
         </div>
       </div>
 
-      {/** submit */}
       <button type="submit" className="mt-3 btn btn-danger">
-        Crea armatura
+        {updateId ? "Aggiorna armatura" : "Crea armatura"}
       </button>
     </form>
   );
