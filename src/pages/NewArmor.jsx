@@ -1,8 +1,10 @@
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router";
 import { backendAPI } from "../libs/var";
 import StarRating from "../components/ui/StarRating";
 
 export default function NewArmor() {
+  const navigate = useNavigate();
   const [fields, setFields] = useState({
     name: "",
     model: "",
@@ -56,9 +58,20 @@ export default function NewArmor() {
     fetchMovies();
   }, []);
 
-  function handlerSubmit(e) {
+  async function handlerSubmit(e) {
     e.preventDefault();
-    console.log(fields);
+    //console.log(fields);
+
+    const response = await fetch(`${backendAPI}armors`, {
+      method: "POST",
+      body: JSON.stringify(fields),
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+
+    const data = await response.json();
+    navigate(`/armor/${data.id}`);
   }
 
   return (
