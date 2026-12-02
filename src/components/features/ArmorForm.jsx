@@ -4,8 +4,10 @@ import { backendAPI } from "../../libs/var";
 import StarRating from "../ui/StarRating";
 
 export default function ArmorForm({ updateId }) {
+  // useNavigate è un HOOK per navigare verso un'altra pagina dopo il salvataggio
   const navigate = useNavigate();
 
+  // Stato principale del form: contiene tutti i dati dell'armatura
   const [fields, setFields] = useState({
     name: "",
     model: "",
@@ -20,11 +22,12 @@ export default function ArmorForm({ updateId }) {
     categoryId: 0,
   });
 
+  // Stati che contengono le opzioni da mostrare nelle select del form
   const [categories, setCategories] = useState([]);
   const [technologies, setTechnologies] = useState([]);
   const [movies, setMovies] = useState([]);
 
-  // Recupero categorie
+  // Recupero categorie dal backend tramite fetch
   useEffect(() => {
     async function fetchCategories() {
       const response = await fetch(`${backendAPI}categories`);
@@ -43,7 +46,7 @@ export default function ArmorForm({ updateId }) {
     fetchCategories();
   }, [updateId]);
 
-  // Recupero tecnologie
+  // Recupero tecnologie dal backend tramite fetch
   useEffect(() => {
     async function fetchTechnologies() {
       const response = await fetch(`${backendAPI}technologies`);
@@ -62,7 +65,7 @@ export default function ArmorForm({ updateId }) {
     fetchTechnologies();
   }, [updateId]);
 
-  // Recupero film
+  // Recupero film dal backend tramite fetch
   useEffect(() => {
     async function fetchMovies() {
       const response = await fetch(`${backendAPI}movies`);
@@ -83,6 +86,7 @@ export default function ArmorForm({ updateId }) {
 
   // Recupero armatura da modificare
   useEffect(() => {
+    // Se è presente updateId, recupera dal backend i dati dell'armatura da modificare
     if (!updateId) return;
 
     async function fetchArmor() {
@@ -90,6 +94,7 @@ export default function ArmorForm({ updateId }) {
       const data = await response.json();
       console.log(data);
 
+      // Popola il form con i dati dell'armatura recuperata
       setFields({
         name: data.name,
         model: data.model,
@@ -108,7 +113,7 @@ export default function ArmorForm({ updateId }) {
     fetchArmor();
   }, [updateId]);
 
-  // Invio del form
+  // Gestione dell'invio del form: POST per creare una nuova armatura, PATCH per modificarne una esistente
   async function handlerSubmit(e) {
     e.preventDefault();
 
@@ -125,10 +130,12 @@ export default function ArmorForm({ updateId }) {
 
     const data = await response.json();
 
+    // Dopo il salvataggio, naviga alla pagina di dettaglio dell'armatura
     navigate(`/armor/${updateId || data.id}`);
   }
 
   return (
+    // Rendering del form, i campi sono gestiti tramite lo stato fields
     <form id="formCreateArmor" onSubmit={handlerSubmit}>
       <div className="mt-3 row g-3">
         <div className="col-md-6">
@@ -303,6 +310,7 @@ export default function ArmorForm({ updateId }) {
         </div>
       </div>
 
+      {/* Pulsante di invio: il testo cambia in base alla modalità creazione o modifica */}
       <button type="submit" className="mt-3 btn btn-danger">
         {updateId ? "Aggiorna armatura" : "Crea armatura"}
       </button>
