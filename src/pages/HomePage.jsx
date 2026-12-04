@@ -18,10 +18,11 @@ export default function HomePage() {
               <h2 className="hero-subtitle">IRON MAN ARMOR DATABASE</h2>
 
               <p className="hero-description mt-4">
-                Classified engineering archive cataloging every powered
-                exoskeleton from Mark I to Mark LXXXV. Browse pixel-art
-                schematics, inspect combat telemetry, compare tactical loadouts,
-                and register new prototypes.
+                Archivio tecnico riservato che raccoglie tutti gli esoscheletri
+                potenziati, dal Mark I al Mark LXXXV. Esplora gli schemi in
+                pixel art, consulta i dati telemetrici di combattimento,
+                confronta gli equipaggiamenti tattici e registra nuovi
+                prototipi.
               </p>
             </div>
 

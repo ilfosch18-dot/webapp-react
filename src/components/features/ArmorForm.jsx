@@ -12,7 +12,7 @@ export default function ArmorForm({ updateId }) {
     name: "",
     model: "",
     description: "",
-    image: "",
+    image: null,
     strength: "",
     speed: "",
     durability: "",
@@ -216,15 +216,17 @@ export default function ArmorForm({ updateId }) {
 
         <div className="col-md-6">
           <label htmlFor="image" className="form-label">
-            Immagine
+            Carica un immagine
           </label>
           <input
             id="image"
-            type="text"
+            accept="image/*"
+            type="file"
             className="form-control"
-            value={fields.image}
+            // questo si chiama semi controlled component perchè non c'è value
             onChange={(e) =>
-              setFields((actual) => ({ ...actual, image: e.target.value }))
+              // faccio .files[0] per bloccare l'invio ad un solo file per volta
+              setFields((actual) => ({ ...actual, image: e.target.files[0] }))
             }
           />
         </div>
