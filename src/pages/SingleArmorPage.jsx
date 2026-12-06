@@ -63,6 +63,14 @@ export default function SingleArmorPage() {
           {/* Seconda colonna */}
           <div className="col-md-6">
             {/* qui inserirò l'immagine dell'armatura */}
+            {/** se ho un immage inseriscila altrimenti lascia in bianco */}
+            {armor.image && (
+              <img
+                className="img-fluid"
+                src={backendAPI + armor.image}
+                alt="armor.name"
+              ></img>
+            )}
           </div>
         </div>
       )}
