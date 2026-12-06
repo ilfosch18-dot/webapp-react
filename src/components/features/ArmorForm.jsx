@@ -117,14 +117,23 @@ export default function ArmorForm({ updateId }) {
   async function handlerSubmit(e) {
     e.preventDefault();
 
+    // Creo un nuovo oggetto FormData per preparare i dati da inviare al backend
+    const formData = new FormData();
+
+    // Itero sulle proprietà di fields per trasferire i dati in FormData
+    for (const key in fields) {
+      // Siccome l'invio dell'immagine è opzionale escludo i campi con valore null
+      if (fields[key] !== null) {
+        // Aggiungo ogni coppia chiave-valore a FormData
+        formData.append(key, fields[key]);
+      }
+    }
+
     const response = await fetch(
       updateId ? `${backendAPI}armors/${updateId}` : `${backendAPI}armors`,
       {
         method: updateId ? "PATCH" : "POST",
-        body: JSON.stringify(fields),
-        headers: {
-          "Content-Type": "application/json",
-        },
+        body: formData,
       },
     );
 
