@@ -1,15 +1,12 @@
 import { Link } from "react-router";
 import "../styles/homepage.css";
 import { useAuth0 } from "@auth0/auth0-react";
-import Alert from "../components/ui/Alert";
 
 export default function HomePage() {
   const { isAuthenticated } = useAuth0;
 
   return (
     <main className="container-fluid px-4 homepage">
-      {isAuthenticated && <Alert>Al momento sei loggato correttamente</Alert>}
-
       <div className="row g-4">
         {/* PANNELLO SINISTRO */}
         <section className="col-lg-7">
