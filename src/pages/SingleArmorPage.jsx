@@ -4,8 +4,10 @@ import { backendAPI } from "../libs/var";
 import Alert from "../components/ui/Alert";
 import DeleteArmor from "../components/features/DeleteArmor";
 import { Link } from "react-router";
+import { useAuth0 } from "@auth0/auth0-react";
 
 export default function SingleArmorPage() {
+  const { isAuthenticated } = useAuth0();
   const { id } = useParams();
   const [armor, setArmor] = useState(null);
   const [error, setError] = useState("");
@@ -44,17 +46,19 @@ export default function SingleArmorPage() {
             <h1>{armor.name}</h1>
             <div className="d-flex align-items-center gap-2 mb-3">
               <div className="badge text-bg-warning">{armor.category.name}</div>
-              <form onSubmit={(e) => DeleteArmor(e, armor.id, navigate)}>
-                <button type="submit" className="btn btn-danger btn-sm">
-                  JARVIS, Protocollo Tabula Rasa
-                </button>
-                <Link
-                  to={`/updatearmor/${armor.id}`}
-                  className="m-3 btn btn-warning btn-sm"
-                >
-                  JARVIS, prepara gli attrezzi
-                </Link>
-              </form>
+              {isAuthenticated && (
+                <form onSubmit={(e) => DeleteArmor(e, armor.id, navigate)}>
+                  <button type="submit" className="btn btn-danger btn-sm">
+                    JARVIS, Protocollo Tabula Rasa
+                  </button>
+                  <Link
+                    to={`/updatearmor/${armor.id}`}
+                    className="m-3 btn btn-warning btn-sm"
+                  >
+                    JARVIS, prepara gli attrezzi
+                  </Link>
+                </form>
+              )}
             </div>
 
             <p>{armor.description}</p>
