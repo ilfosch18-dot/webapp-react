@@ -7,6 +7,7 @@ import NotFound from "./pages/NotFound";
 import SingleArmorPage from "./pages/SingleArmorPage";
 import NewArmor from "./pages/NewArmor";
 import UpdateArmorPage from "./pages/UpdateArmorPage";
+import LoginPage from "./pages/LoginPage";
 
 function App() {
   return (
@@ -19,6 +20,7 @@ function App() {
           <Route path="/compare" element={<ComparePage />} />
           <Route path="/newarmor" element={<NewArmor />} />
           <Route path="/updatearmor/:id" element={<UpdateArmorPage />} />
+          <Route path="/start" element={<LoginPage />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
