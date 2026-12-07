@@ -2,10 +2,14 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router";
 import { backendAPI } from "../../libs/var";
 import StarRating from "../ui/StarRating";
+import { useAuth0 } from "@auth0/auth0-react";
 
 export default function ArmorForm({ updateId }) {
   // useNavigate è un HOOK per navigare verso un'altra pagina dopo il salvataggio
   const navigate = useNavigate();
+
+  // useAuth0 è un hook che permette la gestione relativa alla sicurezza
+  const { isLoading, isAuthenticated } = useAuth0();
 
   // Stato principale del form: contiene tutti i dati dell'armatura
   const [fields, setFields] = useState({
@@ -112,6 +116,12 @@ export default function ArmorForm({ updateId }) {
 
     fetchArmor();
   }, [updateId]);
+
+  useEffect(() => {
+    if (!isLoading && !isAuthenticated) {
+      navigate("/not-found");
+    }
+  }, [isAuthenticated, isLoading, navigate]);
 
   // Gestione dell'invio del form: POST per creare una nuova armatura, PATCH per modificarne una esistente
   async function handlerSubmit(e) {
