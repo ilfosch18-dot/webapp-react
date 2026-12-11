@@ -7,7 +7,7 @@ import { Link } from "react-router";
 import { useAuth0 } from "@auth0/auth0-react";
 
 export default function SingleArmorPage() {
-  const { isAuthenticated } = useAuth0();
+  const { isAuthenticated, getAccessTokenSilently } = useAuth0();
   const { id } = useParams();
   const [armor, setArmor] = useState(null);
   const [error, setError] = useState("");
@@ -47,7 +47,11 @@ export default function SingleArmorPage() {
             <div className="d-flex align-items-center gap-2 mb-3">
               <div className="badge text-bg-warning">{armor.category.name}</div>
               {isAuthenticated && (
-                <form onSubmit={(e) => DeleteArmor(e, armor.id, navigate)}>
+                <form
+                  onSubmit={(e) =>
+                    DeleteArmor(e, armor.id, navigate, getAccessTokenSilently)
+                  }
+                >
                   <button type="submit" className="btn btn-danger btn-sm">
                     JARVIS, Protocollo Tabula Rasa
                   </button>

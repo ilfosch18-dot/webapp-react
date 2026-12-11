@@ -9,7 +9,7 @@ export default function ArmorForm({ updateId }) {
   const navigate = useNavigate();
 
   // useAuth0 è un hook che permette la gestione relativa alla sicurezza
-  const { isLoading, isAuthenticated } = useAuth0();
+  const { isLoading, isAuthenticated, getAccessTokenSilently } = useAuth0();
 
   // Stato principale del form: contiene tutti i dati dell'armatura
   const [fields, setFields] = useState({
@@ -127,30 +127,42 @@ export default function ArmorForm({ updateId }) {
   async function handlerSubmit(e) {
     e.preventDefault();
 
-    // Creo un nuovo oggetto FormData per preparare i dati da inviare al backend
-    const formData = new FormData();
+    try {
+      const formData = new FormData();
 
-    // Itero sulle proprietà di fields per trasferire i dati in FormData
-    for (const key in fields) {
-      // Siccome l'invio dell'immagine è opzionale escludo i campi con valore null
-      if (fields[key] !== null) {
-        // Aggiungo ogni coppia chiave-valore a FormData
-        formData.append(key, fields[key]);
+      for (const key in fields) {
+        if (key !== "image" && fields[key] !== null) {
+          formData.append(key, fields[key]);
+        }
       }
+
+      if (fields.image instanceof File) {
+        formData.append("image", fields.image);
+      }
+
+      const token = await getAccessTokenSilently();
+
+      const response = await fetch(
+        updateId ? `${backendAPI}armors/${updateId}` : `${backendAPI}armors`,
+        {
+          method: updateId ? "PATCH" : "POST",
+          body: formData,
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        },
+      );
+
+      if (!response.ok) {
+        throw new Error("Errore durante il salvataggio dell'armatura");
+      }
+
+      const data = await response.json();
+
+      navigate(`/armor/${updateId || data.id}`);
+    } catch (error) {
+      console.error(error);
     }
-
-    const response = await fetch(
-      updateId ? `${backendAPI}armors/${updateId}` : `${backendAPI}armors`,
-      {
-        method: updateId ? "PATCH" : "POST",
-        body: formData,
-      },
-    );
-
-    const data = await response.json();
-
-    // Dopo il salvataggio, naviga alla pagina di dettaglio dell'armatura
-    navigate(`/armor/${updateId || data.id}`);
   }
 
   return (
