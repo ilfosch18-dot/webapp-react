@@ -5,10 +5,12 @@ import Loader from "../components/ui/Loader";
 import "../styles/armor.css";
 
 import placeholder from "../assets/ironmanmask.png";
+import { useAuth0 } from "@auth0/auth0-react";
 
 export default function ArmorPage() {
   const [armor, setArmor] = useState([]);
-  const [loading, setloading] = useState([false]);
+  const [loading, setloading] = useState(false);
+  const { isAuthenticated, getAccessTokenSilently } = useAuth0();
 
   // fetch armor
   useEffect(() => {
@@ -16,7 +18,13 @@ export default function ArmorPage() {
       setloading(true);
       // Creo una simulazione di ritardo
       await new Promise((res) => setTimeout(res, 2000));
-      const response = await fetch(`${backendAPI}armors`);
+      const response = await fetch(`${backendAPI}armors`, {
+        headers: isAuthenticated
+          ? {
+              Authorization: `Bearer ${await getAccessTokenSilently()}`,
+            }
+          : {},
+      });
       const data = await response.json();
       console.log(data);
       setArmor(data);
@@ -24,7 +32,8 @@ export default function ArmorPage() {
     }
 
     fetchArmor();
-  }, []);
+  }, [isAuthenticated, getAccessTokenSilently]);
+
   return (
     <section className="container">
       <h1>Armor</h1>
