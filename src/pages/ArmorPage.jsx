@@ -45,24 +45,38 @@ export default function ArmorPage() {
         tecniche di ogni singola armatura.
       </p>
       {loading && <Loader />}
-      <div className="row row-cols-2 g-4 mb-5">
+      <div className="row row-cols-1 row-cols-md-3 g-4 mb-5">
+        {" "}
         {armor.map((armor) => (
           <div className="col" key={armor.id}>
-            <div className="card h-100">
-              <img
-                className="img-fluid armor-image"
-                src={armor.image ? backendAPI + armor.image : placeholder}
-                alt={armor.name}
-              ></img>
-              <div className="card-body">
-                <h3 className="h5 hero-description-hall-armor">{armor.name}</h3>
+            <div className="armor-display h-100">
+              {/* HEADER */}
+              <div className="d-flex justify-content-between">
+                <p className="terminal-label mb-3">{armor.category.name}</p>
+                <span className="bit-label">16-BIT</span>
               </div>
-              <div className="text-center card-footer">
+
+              {/* IMMAGINE ARMATURA */}
+              <div className="armor-image-home">
+                <img
+                  src={armor.image ? backendAPI + armor.image : placeholder}
+                  alt={armor.name}
+                />
+              </div>
+
+              {/* NOME ARMATURA */}
+              <h3 className="hero-description-hall-armor text-center mt-3">
+                {armor.name}
+              </h3>
+
+              {/* FOOTER */}
+
+              <div className="text-center">
                 <Link
                   className="hero-subtitle-hall-armor"
                   to={`/armor/${armor.id}`}
                 >
-                  Dettaglio
+                  DETTAGLIO ARMATURA
                 </Link>
               </div>
             </div>
