@@ -52,9 +52,9 @@ export default function HomePage() {
             {/* HEADER ARMATURA */}
             <div className="featured-header d-flex justify-content-between align-items-center">
               <div>
-                <span className="terminal-label">FEATURED BAY // 085</span>
+                <span className="terminal-label">FEATURED BAY // 50</span>
 
-                <h2 className="featured-title mb-0">MARK LXXXV</h2>
+                <h2 className="featured-title mb-0">MARK L</h2>
               </div>
 
               <span className="technology-label">NANOTECH</span>
@@ -63,12 +63,12 @@ export default function HomePage() {
             {/* IMMAGINE ARMATURA */}
             <div className="armor-display">
               <div className="d-flex justify-content-between">
-                <span className="terminal-label">BAY_85</span>
+                <span className="terminal-label">BAY_50</span>
                 <span className="bit-label">16-BIT</span>
               </div>
 
-              <div className="armor-image">
-                <img src="/src/assets/mark85.png" alt="Iron Man Mark LXXXV" />
+              <div className="armor-image-home">
+                <img src="src/assets/Mark L(50).png" alt="Iron Man Mark V" />
               </div>
 
               <p className="terminal-label text-center mb-0">
@@ -88,7 +88,7 @@ export default function HomePage() {
               <div className="col-6">
                 <div className="stat-box">
                   <span>APPEARANCE</span>
-                  <p>ENDGAME (2019)</p>
+                  <p>Infity War (2018)</p>
                 </div>
               </div>
             </div>
@@ -99,7 +99,7 @@ export default function HomePage() {
                 ★★★★★ <small>5.0</small>
               </span>
 
-              <Link to="/armor/85" className="open-dossier">
+              <Link to="/armor/33" className="open-dossier">
                 OPEN DOSSIER &gt;
               </Link>
             </div>

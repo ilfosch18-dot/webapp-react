@@ -5,6 +5,7 @@ import Alert from "../components/ui/Alert";
 import DeleteArmor from "../components/features/DeleteArmor";
 import { Link } from "react-router";
 import { useAuth0 } from "@auth0/auth0-react";
+import Stats from "../components/ui/stats";
 
 export default function SingleArmorPage() {
   const { isAuthenticated, getAccessTokenSilently } = useAuth0();
@@ -43,7 +44,7 @@ export default function SingleArmorPage() {
         <div className="row g-4">
           {/* Prima colonna */}
           <div className="col-md-6">
-            <h1>{armor.name}</h1>
+            <h1 className="hero-title">{armor.name}</h1>
             <div className="d-flex align-items-center gap-2 mb-3">
               <div className="badge text-bg-warning">{armor.category.name}</div>
               {isAuthenticated && (
@@ -65,7 +66,11 @@ export default function SingleArmorPage() {
               )}
             </div>
 
-            <p>{armor.description}</p>
+            <p className="hero-description-single-armor ">
+              {armor.description}
+            </p>
+
+            <Stats armor={armor} />
           </div>
 
           {/* Seconda colonna */}

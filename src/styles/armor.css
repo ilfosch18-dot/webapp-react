@@ -1,8 +1,26 @@
-.armor-image {
-  height: 100px;
+.armor-image-home {
+  display: flex;
+  justify-content: center;
+  align-items: center;
   width: 100%;
-  padding-left: 20px;
-  margin: 20px;
+  height: 350px;
+  margin: 20px 0;
+}
+
+.armor-image-home img {
+  width: 90%;
+  height: 90%;
   object-fit: contain;
-  object-position: left center;
+  object-position: center;
+}
+
+.armor-image {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: 300px;
+  padding: 15px;
+  margin: 0;
+  object-fit: contain;
+  object-position: center;
 }

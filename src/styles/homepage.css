@@ -35,11 +35,30 @@
     font-family: "Pixelify Sans", sans-serif;
 }
 
+.hero-subtitle-hall-armor {
+    color: #d00016;
+    font-size: 25px;
+    letter-spacing: 4px;
+    font-weight: 700;   
+    font-family: "Pixelify Sans", sans-serif;
+}
+
 .hero-description {
     color: #a4afc0;
     font-size: 18px;
     line-height: 1.8;
     max-width: 800px;
+}
+.hero-description-hall-armor {
+    color: #a4afc0;
+    font-size: 18px;
+    line-height: 1.8;
+text-align: center;
+}
+.hero-description-single-armor {
+    color: #a4afc0;
+    font-size: 18px;
+    line-height: 1.8;
 }
 
 /* PULSANTI */

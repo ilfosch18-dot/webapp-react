@@ -169,7 +169,7 @@ export default function ArmorForm({ updateId }) {
     // Rendering del form, i campi sono gestiti tramite lo stato fields
     <form id="formCreateArmor" onSubmit={handlerSubmit}>
       <div className="mt-3 row g-3">
-        <div className="col-md-6">
+        <div className="col-md-6 hero-subtitle">
           <label htmlFor="name" className="form-label">
             Nome armatura
           </label>
@@ -184,7 +184,7 @@ export default function ArmorForm({ updateId }) {
           />
         </div>
 
-        <div className="col-md-6">
+        <div className="col-md-6 hero-subtitle">
           <label htmlFor="movie" className="form-label">
             In quale film è apparso?
           </label>
@@ -207,7 +207,7 @@ export default function ArmorForm({ updateId }) {
           </select>
         </div>
 
-        <div className="col-md-6">
+        <div className="col-md-6 hero-subtitle">
           <label htmlFor="model" className="form-label">
             Modello
           </label>
@@ -222,7 +222,7 @@ export default function ArmorForm({ updateId }) {
           />
         </div>
 
-        <div className="col-md-6">
+        <div className="col-md-6 hero-subtitle">
           <label htmlFor="technology" className="form-label">
             Tecnologia
           </label>
@@ -245,7 +245,7 @@ export default function ArmorForm({ updateId }) {
           </select>
         </div>
 
-        <div className="col-md-6">
+        <div className="col-md-6 hero-subtitle">
           <label htmlFor="image" className="form-label">
             Carica un immagine
           </label>
@@ -262,7 +262,7 @@ export default function ArmorForm({ updateId }) {
           />
         </div>
 
-        <div className="col-md-6">
+        <div className="col-md-6 hero-subtitle">
           <label htmlFor="category" className="form-label">
             Categoria
           </label>
@@ -285,7 +285,7 @@ export default function ArmorForm({ updateId }) {
           </select>
         </div>
 
-        <div className="col-md-12">
+        <div className="col-md-12 hero-subtitle">
           <label htmlFor="description" className="form-label">
             Descrizione
           </label>
@@ -303,7 +303,7 @@ export default function ArmorForm({ updateId }) {
         </div>
 
         <div className="col-md-3">
-          <label className="form-label">Forza</label>
+          <label className="form-label hero-description">Forza</label>
           <StarRating
             value={fields.strength}
             onChange={(value) =>
@@ -313,7 +313,7 @@ export default function ArmorForm({ updateId }) {
         </div>
 
         <div className="col-md-3">
-          <label className="form-label">Velocità</label>
+          <label className="form-label hero-description">Velocità</label>
           <StarRating
             value={fields.speed}
             onChange={(value) =>
@@ -323,7 +323,7 @@ export default function ArmorForm({ updateId }) {
         </div>
 
         <div className="col-md-3">
-          <label className="form-label">Energia</label>
+          <label className="form-label hero-description">Energia</label>
           <StarRating
             value={fields.durability}
             onChange={(value) =>
@@ -333,7 +333,9 @@ export default function ArmorForm({ updateId }) {
         </div>
 
         <div className="col-md-3">
-          <label className="form-label">Potenza di fuoco</label>
+          <label className="form-label hero-description">
+            Potenza di fuoco
+          </label>
           <StarRating
             value={fields.firepower}
             onChange={(value) =>

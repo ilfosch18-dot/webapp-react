@@ -35,13 +35,14 @@ export default function ArmorPage() {
   }, [isAuthenticated, getAccessTokenSilently]);
 
   return (
-    <section className="container">
-      <h1>Armor</h1>
-      <p>
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Quidem tempora,
-        omnis accusantium odio eius iure autem doloremque ratione quam nam.
-        Adipisci, minima. Repellendus inventore reprehenderit atque id,
-        consequuntur illum architecto?
+    <section className="container text-white">
+      <h1 className="text-center mt-3 hero-title">HALL OF ARMOR</h1>
+      <p className="text-center pb-5 hero-description-hall-armor">
+        Benvenuto nell'archivio ufficiale delle Stark Industries. Qui sono
+        raccolte tutte le armature progettate e sviluppate da Tony Stark, dalla
+        Mark I fino alle più avanzate evoluzioni della nanotecnologia. Esplora
+        ogni modello, scopri le sue caratteristiche e consulta le schede
+        tecniche di ogni singola armatura.
       </p>
       {loading && <Loader />}
       <div className="row row-cols-2 g-4 mb-5">
@@ -54,10 +55,15 @@ export default function ArmorPage() {
                 alt={armor.name}
               ></img>
               <div className="card-body">
-                <h3 className="h5">{armor.name}</h3>
+                <h3 className="h5 hero-description-hall-armor">{armor.name}</h3>
               </div>
-              <div className="card-footer">
-                <Link to={`/armor/${armor.id}`}>Dettaglio</Link>
+              <div className="text-center card-footer">
+                <Link
+                  className="hero-subtitle-hall-armor"
+                  to={`/armor/${armor.id}`}
+                >
+                  Dettaglio
+                </Link>
               </div>
             </div>
           </div>
